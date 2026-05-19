@@ -69,25 +69,21 @@ export const removeFavorites = async ( req, res) => {
 
 
 }
-
 export const userView = async (req, res) => {
+  // Responder inmediatamente, registrar la interacción en background
+  res.status(StatusCodes.OK).json({ msg: 'ok' });
 
-  try{
+  try {
     let user = await User.findById(req.user.userId);
     let product = await Product.findOne({id: req.params.id});
-
-    let userModelId = Number(user.userModel_id);
-    let productModelId = Number(product.productModel_id);
-
-    await registerInteraction(userModelId, productModelId, 'view');
-    
-    res.status(StatusCodes.OK)
-
-  } catch(error){
-    return error;
-
+    if (user && product) {
+      const userModelId = Number(user.userModel_id);
+      const productModelId = Number(product.productModel_id);
+      registerInteraction(userModelId, productModelId, 'view'); // sin await
+    }
+  } catch(error) {
+    console.log('Error registering view interaction:', error);
   }
-
 }
 
 export const getFavorites = async (req, res) => {
@@ -199,13 +195,48 @@ export const getWishlist = async (req, res) => {
 }
 
 export const addCart = async (req, res) => {
+  const { productId } = req.body;
+  let user = await User.findById(req.user.userId);
+  let product = await Product.findOne({ id: productId });
 
+  if (!product) {
+    return res.status(StatusCodes.NOT_FOUND).json({ msg: 'Producto no encontrado' });
+  }
 
+  //  Verificar stock
+  if (product.stock <= 0) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ msg: 'Producto sin stock disponible' });
+  }
+
+  // Comparar con .toString() para que funcione con ObjectIds
+  const alreadyInCart = user.cartData.some(
+    (id) => id.toString() === product._id.toString()
+  );
+
+  if (!alreadyInCart) {
+    user.cartData.push(product._id);
+    await user.save();
+  }
+
+  res.status(StatusCodes.OK).json({ msg: 'Producto agregado al carrito' });
 }
 
 export const getCart = async (req, res) => {
-
+  const user = await User.findById(req.user.userId).populate('cartData');
+  res.status(StatusCodes.OK).json({ cart: user.cartData });
 }
+
+export const removeCart = async (req, res) => {
+  const { productId } = req.body;
+  let user = await User.findById(req.user.userId);
+  let product = await Product.findById(productId);
+
+  user.cartData = user.cartData.filter(
+    (id) => id.toString() !== product._id.toString()
+  );
+  await user.save();
+  res.status(StatusCodes.OK).json({ msg: 'Producto removido del carrito' });
+};
 
 export const getRecommendedComics = async (req, res) => {
 
@@ -240,7 +271,4 @@ export const getRecommendedComics = async (req, res) => {
 };
 
 
-export const removeCart = async ( req, res) => {
-
-}
 

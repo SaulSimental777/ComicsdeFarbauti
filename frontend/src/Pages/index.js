@@ -14,4 +14,6 @@ export { default as HomePage } from './HomePage';
 export { default as UserSettings } from './UserSettings';
 export { default as ForumPage } from './ForumPage';
 export { default as PostPage } from './PostPage';
-
+// ── Nuevas páginas ────────────────────────────────────────────────────
+export { default as InvoicePage } from './InvoicePage';
+export { default as SalesReport } from './SalesReport';

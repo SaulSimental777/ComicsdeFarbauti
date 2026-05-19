@@ -59,6 +59,11 @@ const ProductSchema = new mongoose.Schema(
             type:String,
             default:"graphic novel"
         },
+        stock:{
+            type:Number,
+            default:0,
+            min:0
+        },
         available:{
             type:Boolean,
             default:true

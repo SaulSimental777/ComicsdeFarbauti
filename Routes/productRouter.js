@@ -9,10 +9,10 @@ import {
     updateProduct,
     deleteProduct
 } from '../Controllers/productController.js'
-import { validateProductInput, validateIdParam } from '../Middleware/validationMiddleware.js';
+import { validateProductInput, validateIdParam, validateProductUpdateInput } from '../Middleware/validationMiddleware.js';
 import { authorizePermissions, authenticateUser} from '../Middleware/authMiddleware.js';
 import upload from '../Middleware/multerMiddleware.js';
-import { checkImageUpload } from '../Middleware/multerMiddleware.js';
+import { checkImageUpload, checkImageUploadOptional } from '../Middleware/multerMiddleware.js';
 
 
 const router = Router()
@@ -26,7 +26,7 @@ router.post('/addproduct', upload.single('image'), checkImageUpload, validatePro
 router
     .route('/:id')
     .get(validateIdParam, getProduct)
-    .patch(upload.single('image'),validateProductInput, validateIdParam, authenticateUser, authorizePermissions('admin'), updateProduct)
+    .patch(upload.single('image'), checkImageUploadOptional, validateProductUpdateInput, validateIdParam, authenticateUser, authorizePermissions('admin'), updateProduct)
     .delete(validateIdParam, authenticateUser, authorizePermissions('admin'), deleteProduct)
 
 

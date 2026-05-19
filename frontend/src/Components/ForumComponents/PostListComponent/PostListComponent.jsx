@@ -69,7 +69,7 @@ const PostListComponent = ({
   return (
     <div className="post-list-component-background">
         {filteredPosts.map((post) => {
-            return<Link style={{textDecoration: 'none', color: 'black'}}  to={`/post/${post._id}`}><div  className="post-list-item" >
+            return<Link key={post._id} style={{textDecoration: 'none', color: 'black'}}  to={`/post/${post._id}`}><div  className="post-list-item" >
             <div className="post-item-header">
                 <h1>{post.title}</h1>
                 <div className="post-item-author">

@@ -96,7 +96,7 @@
   padding: 10px 0px;
   display: flex;
   align-items: center;
-  position: relative;
+  position: static;  /* ← quitar el relative de aquí */
 }
 
 .ham-dropdown {
@@ -104,7 +104,8 @@
   width: 35px;
   transition: 0.4s;
   cursor: pointer;
-  z-index: 1001; /* Valor alto para estar encima de otros elementos */
+  z-index: 1001;
+  position: relative;  /* ← ponerlo aquí, en el ícono */
 }
 
 .ham-menu {
@@ -112,22 +113,23 @@
   flex-direction: column;
   position: absolute;
   background-color: white;
-  top: 60px;
-  right: 0;
+  top: 100%;
+  left: 78%;
+  right: auto;
+  transform: translateX(-50%) translateY(-10px);
   width: 200px;
   padding: 0;
   list-style: none;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  transform: translateY(-10px);
+  transition: opacity 0.3s ease;
   opacity: 0;
   visibility: hidden;
-  z-index: 1001; /* Valor alto para estar encima de otros elementos */
+  z-index: 1001;
 }
 
 .ham-menu-visible {
   display: flex;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
   opacity: 1;
   visibility: visible;
 }

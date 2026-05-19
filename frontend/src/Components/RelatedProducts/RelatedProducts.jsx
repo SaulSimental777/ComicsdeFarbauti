@@ -14,23 +14,26 @@ export const RelatedProducts = (props) => {
 
 
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchRelatedProducts = async () => {
       try {
-        if(category){
-
-          const { data } = await customFetch.get(`/products/related?category=${category}`);
+        if (category) {
+          const { data } = await customFetch.get(
+            `/products/related?category=${category}`,
+            { signal: controller.signal }
+          );
           setRelatedProducts(data.products);
-
         }
-
       } catch (error) {
-        console.log(error)
-
-      } 
+        if (error.name !== 'CanceledError') console.log(error);
+      }
     };
 
     fetchRelatedProducts();
-  }, []);
+
+    return () => controller.abort(); // ← cancela la petición si cambia la categoría
+  }, [category]); // ← escucha cambios de categoría
 
   
   return (

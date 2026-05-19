@@ -27,7 +27,29 @@ export const validateProductInput = withValidationErrors([
     body('title').notEmpty().withMessage('title is required')
     .isLength({max: 30}).withMessage('Maximo de caracteres alcanzado'),
     body('price').notEmpty().withMessage('price is required'),
+    body('stock').notEmpty().withMessage('stock is required')
+    .isInt({ min: 0 }).withMessage('stock must be a non-negative integer'),
     body('image').notEmpty().withMessage('image is required'),
+    body('category').isIn(Object.values(PRODUCT_CATEGORY)).withMessage('invalid category value'),
+    body('artistWriter').notEmpty().withMessage('artist/writer is required'),
+    body('coverArtist').notEmpty().withMessage('cover artist is required'),
+    body('publisher').notEmpty().withMessage('publisher is required'),
+    body('countryManufacture').notEmpty().withMessage('country manufacture is required'),
+    body('language').notEmpty().withMessage('language is required'),
+    body('style').notEmpty().withMessage('style is required'),
+    body('genre').notEmpty().withMessage('genre is required'),
+    body('description').notEmpty().withMessage('description is required'),
+    body('format').notEmpty().withMessage('format is required'),
+    body('type').notEmpty().withMessage('type is required'),
+]);
+
+export const validateProductUpdateInput = withValidationErrors([
+    body('title').notEmpty().withMessage('title is required')
+    .isLength({max: 30}).withMessage('Maximo de caracteres alcanzado'),
+    body('price').notEmpty().withMessage('price is required'),
+    body('stock').notEmpty().withMessage('stock is required')
+    .isInt({ min: 0 }).withMessage('stock must be a non-negative integer'),
+    body('image').optional().notEmpty().withMessage('image cannot be empty if provided'),
     body('category').isIn(Object.values(PRODUCT_CATEGORY)).withMessage('invalid category value'),
     body('artistWriter').notEmpty().withMessage('artist/writer is required'),
     body('coverArtist').notEmpty().withMessage('cover artist is required'),

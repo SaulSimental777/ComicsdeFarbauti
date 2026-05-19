@@ -10,11 +10,10 @@ import { Form, redirect, useNavigation} from 'react-router-dom'
 export const action = async ({ request }) => {
   const formData = await request.formData();
 
-
   try {
     await customFetch.post('/products/addproduct', formData);
-    toast.success('Product Added');
-    return redirect('/admin/add-product');
+    toast.success('Producto añadido');
+    return redirect('/admin/all-products');
   } catch (error) {
     toast.error(error?.response?.data?.msg);
     return error;
@@ -41,6 +40,10 @@ const AddProductComponent = () => {
           <div className="addproduct-itemfield">
             <p>Precio</p>
             <input type="text" name='price' placeholder='Type Here' />
+          </div>
+          <div className="addproduct-itemfield">
+            <p>Cantidad (Stock)</p>
+            <input type="number" name='stock' placeholder='0' min='0' defaultValue='0' />
           </div>
           <div className="addproduct-itemfield">
             <p>Categoria</p>

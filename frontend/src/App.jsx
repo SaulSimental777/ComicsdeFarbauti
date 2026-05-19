@@ -16,127 +16,128 @@ import {
   AllProduct,
   UserSettings,
   ForumPage,
-  PostPage
-  
+  PostPage,
+  InvoicePage,
+  SalesReport,
 } from './Pages'
 import { Marvel } from './Components/Banners/Marvel/Marvel'
 import { DC } from './Components/Banners/DC/DC'
 import { Misc } from './Components/Banners/Misc/Misc'
 import { Animanga } from './Components/Banners/Animanga/Animanga'
 
-import { action as registerAction} from './Components/RegisterComponents/RegisterComponent'
+import { action as registerAction } from './Components/RegisterComponents/RegisterComponent'
 import { action as loginAction } from './Components/LoginComponent/LoginComponent'
 import { loader as Profileloader } from './Components/ProfilePageComponent/ProfilePageComponent'
 import { action as addproductAction } from './Components/AddProductComponent/AddProductComponent'
-import {loader as adminLoader } from './Components/SideBar/SideBar'
+import { loader as adminLoader } from './Components/SideBar/SideBar'
 import { loader as allproductLoader } from './Components/AllProductComponent/AllProductComponent'
 import { action as PostAction } from './Components/ForumComponents/PostComponent/PostComponent'
 import { action as CommentAction } from './Components/GetPostComponents/GetPostComponent'
 
-
-
-
-
-
-
 const router = createBrowserRouter([
-
   {
     path: "/",
-    element: <HomeLayout/>,
-    errorElement: <ErrorPage/>,
+    element: <HomeLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
-        index:true,
-        element: <HomePage/>,
-
+        index: true,
+        element: <HomePage />,
       },
       {
         path: "register",
-        element: <Register/>,
+        element: <Register />,
         action: registerAction
-        
       },
       {
         path: "login",
-        element: <Login/>,
+        element: <Login />,
         action: loginAction
       },
       {
-        path:"profile",
-        element: <ProfilePage/>,
+        path: "profile",
+        element: <ProfilePage />,
         loader: Profileloader,
         children: [
           {
             path: "settings",
-            element: <UserSettings/>
+            element: <UserSettings />
           },
-
         ]
       },
       {
         path: "product/:productId",
-        element: <ProductPage/>
+        element: <ProductPage />
       },
       {
         path: "checkout",
-        element: <CheckOutPage/>
+        element: <CheckOutPage />
+      },
+      // ── NUEVA RUTA: Factura ──────────────────────────────────────
+      {
+        path: "invoice/:orderId",
+        element: <InvoicePage />
       },
       {
         path: "category/marvel",
-        element: <ShopCategoryPage category="marvel" banner={<Marvel/>} />,
+        element: <ShopCategoryPage category="marvel" banner={<Marvel />} />,
       },
       {
         path: "category/dc",
-        element: <ShopCategoryPage category="dc" banner={<DC/>} />,
+        element: <ShopCategoryPage category="dc" banner={<DC />} />,
       },
       {
         path: "category/miscellaneous",
-        element: <ShopCategoryPage category="miscellaneous" banner={<Misc/>} />,
+        element: <ShopCategoryPage category="miscellaneous" banner={<Misc />} />,
       },
       {
         path: "category/animanga",
-        element: <ShopCategoryPage category="animanga" banner={<Animanga/>} />,
+        element: <ShopCategoryPage category="animanga" banner={<Animanga />} />,
       },
       {
         path: "forum",
-        element: <ForumPage/>,
+        element: <ForumPage />,
         action: PostAction
       },
       {
         path: "post/:postId",
-        element: <PostPage/>,
+        element: <PostPage />,
         action: CommentAction
       },
       {
         path: "admin",
-        element: <AdminLayout/>,
-        loader:adminLoader,
+        element: <AdminLayout />,
+        loader: adminLoader,
         children: [
           {
-            path:"all-products",
-            element: <AllProduct/>,
-            loader:allproductLoader,
+            path: "all-products",
+            element: <AllProduct />,
+            loader: allproductLoader,
           },
           {
-            path:"edit-product/:productId",
-            element: <EditProduct/>,
+            path: "edit-product/:productId",
+            element: <EditProduct />,
           },
           {
             path: "add-product",
-            element: <AddProduct/>,
-            action: addproductAction
+            element: <AddProduct />,
+            action: addproductAction,
+            loader: allproductLoader,
+          },
+          // ── NUEVA RUTA ADMIN: Reporte de ventas ───────────────────
+          {
+            path: "sales-report",
+            element: <SalesReport />
           }
         ]
       }
-
     ]
   },
 ])
 
 const App = () => {
   return (
-    <RouterProvider router = { router }/>
+    <RouterProvider router={router} />
   )
 }
 

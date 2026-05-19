@@ -18,7 +18,7 @@ export const addProduct = async (req, res) =>{
         res.status(StatusCodes.CREATED).json({ product });
 
     } catch (error){
-        res.status(StatusCodes.REQUEST_TIMEOUT)
+        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ msg: error.message })
     }
     
     
@@ -52,11 +52,16 @@ export const getNewProducts = async (req, res) => {
 }
 
 export const updateProduct = async (req, res) => {
+    if (!req.body.image) {
+        const existing = await Product.findById(req.params.id)
+        if (existing) req.body.image = existing.image
+    }
+
     const updatedProduct = await Product.findByIdAndUpdate(req.params.id, req.body, {
-        new:true
+        new: true
     })
 
-    res.status(StatusCodes.OK).json({ msg: 'product modified: ', product: updatedProduct})
+    res.status(StatusCodes.OK).json({ msg: 'product modified: ', product: updatedProduct })
 }
 
 export const deleteProduct = async (req, res) => {

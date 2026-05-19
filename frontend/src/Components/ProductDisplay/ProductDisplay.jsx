@@ -14,9 +14,9 @@ export const ProductDisplay = (props) => {
 
   const {product} = props;
 
-  const {addToFavorites, addToLibrary, addToWishlist} = useContext(ShopContext)
+  const {addToFavorites, addToLibrary, addToWishlist, addToCart} = useContext(ShopContext)
 
-  const imageUrl = `http://localhost:5100/${product.image.replace("public\\uploads\\", "")}`; //Solucion temporal
+  const imageUrl = product.image ? `http://localhost:5100/${product.image.replace(/public[/\\]uploads[/\\]/, '')}` : ''
 
   const [isUser, setUser] = useState(true);
 
@@ -69,9 +69,19 @@ export const ProductDisplay = (props) => {
                 <div className="product-display-header-price">
                     <p>${product.price}</p>
                 </div>
+                <div className="product-display-stock">
+                  {product.stock > 0
+                    ? <span className="stock-available">En stock: {product.stock}</span>
+                    : <span className="stock-unavailable">Sin stock</span>
+                  }
+                </div>
                 <div className="product-display-header-button">
                 {isUser?
-                  <button><FaShoppingCart size={25}/></button>
+                  <button
+                    onClick={() => addToCart(product.id)}
+                    disabled={!product.stock || product.stock === 0}
+                    title={!product.stock || product.stock === 0 ? 'Sin stock disponible' : 'Agregar al carrito'}
+                  ><FaShoppingCart size={25}/></button>
                   :<Link to='/register'><button><FaShoppingCart/></button></Link>
                 }
               </div>

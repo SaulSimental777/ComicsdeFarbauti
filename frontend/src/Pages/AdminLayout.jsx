@@ -4,10 +4,12 @@ import SideBar from '../Components/SideBar/SideBar'
 
 const AdminPage = () => {
   return (
-    <>
-    <SideBar/>
-    <Outlet/>
-    </>
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <SideBar/>
+      <div style={{ flex: 1, overflow: 'auto' }}>
+        <Outlet/>
+      </div>
+    </div>
   )
 }
 

@@ -8,7 +8,7 @@ export const Marvel = () => {
   return (
     <div className="marvel-banner">
         <div className="marvel-banner-adv">
-            <h1>Coleccion Marvel Comics</h1>
+            <h1>Colección Marvel Comics</h1>
         </div>
         <div className="marvel-banner-logo">
             <img src={marvel_logo} alt="" />

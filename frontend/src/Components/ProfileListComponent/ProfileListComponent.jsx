@@ -86,11 +86,10 @@ const ProfileListComponent = (props) => {
     const navigate = useNavigate();
 
     const logoutUser = async () => {
-    navigate('/');
-    await customFetch.get('/auth/logout')
-    toast.success('Logging Out...')
-
-}
+        await customFetch.get('/auth/logout');
+        toast.success('Logging Out...');
+        window.location.href = '/';  // ← recarga completa, Navbar se reinicia con estado limpio
+    }
 
   return (
       <div className="profile-bottom">

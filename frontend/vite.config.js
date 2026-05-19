@@ -1,15 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:5100/api",
+        target: "http://localhost:5100",  // ← sin /api al final
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        // ← sin rewrite, dejar el path tal cual
       },
     },
   },

@@ -2,7 +2,6 @@ import multer from "multer";
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-      // set the directory where uploaded files will be stored
       cb(null, "./public/uploads");
     },
     filename: (req, file, cb) => {
@@ -13,7 +12,6 @@ const storage = multer.diskStorage({
   
   export default upload;
 
-
   export const checkImageUpload = (req, res, next) => {
     if (!req.file) {
         return res.status(400).json({ message: 'Image is required ' });
@@ -22,13 +20,18 @@ const storage = multer.diskStorage({
     next();
 };
 
+  // Para updates: si viene imagen nueva la usa, si no conserva la existente del body
+  export const checkImageUploadOptional = (req, res, next) => {
+    if (req.file) {
+      req.body.image = req.file.path;
+    }
+    next();
+};
+
   export const checkPostImageUpload = (req, res, next) => {
     if (req.file) {
       req.body.image = req.file.path;
-      next();
     }
     
     next();
 };
-
-

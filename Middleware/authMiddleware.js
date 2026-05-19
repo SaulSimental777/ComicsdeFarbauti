@@ -2,15 +2,14 @@ import { UnauthenticatedError, UnauthorizedError } from '../Errors/customErrors.
 import { verifyJWT } from '../Utils/tokenUtils.js'
 
 export const authenticateUser = (req, res, next) => {
-    const {token} = req.cookies
-    if(!token) throw new UnauthenticatedError('authentication invalid')
+    const {token} = req.cookies;
+    if(!token) return next(new UnauthenticatedError('authentication invalid'));
     try {
         const {userId, role} = verifyJWT(token);
         req.user = { userId, role };
         next();
-    
-    } catch (error){
-        throw new UnauthenticatedError('Unexpected authentication invalid error')
+    } catch (error) {
+        return next(new UnauthenticatedError('Unexpected authentication invalid error'));
     }
 }
 
